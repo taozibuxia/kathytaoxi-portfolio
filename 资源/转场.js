@@ -4,15 +4,18 @@
   'use strict';
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const workKeys=['promotion','launch','education','revenue','ecosystem'];
-  const caseKeys=['case-launch','case-pay','case-guide','read-demo','read-mcp'];
+  const caseKeys=['case-launch','case-pay','case-guide','read-demo','read-mcp','ai-workflow'];
   const basename=url=>{try{return new URL(url,location.href).pathname.split('/').pop().replace(/^en-/,'').replace(/\.html$/,'')||'index'}catch(_){return ''}};
   const visible=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
   const onScreen=el=>{if(!visible(el))return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth};
   let clicked=null,assigned=null;
-  function isWork(url){return basename(url)==='work'}
+  const indexKeys=['work','directions','cases'];
+  const isIndex=key=>indexKeys.includes(key);
+  function isWork(url){return isIndex(basename(url))}
   function anchorKey(url){try{return new URL(url,location.href).hash.replace('#gallery-','')}catch(_){return ''}}
   function galleryArt(key,activate=true){
     const i=workKeys.indexOf(key);if(i<0)return null;
+    const listArt=document.querySelector(`.direction-card img[data-art-key="${key}"]`);if(listArt)return listArt;
     if(activate)window.kathyFolio?.select(i);
     const scene=document.querySelector(`.folio-scene[data-scene="${i}"] img`),thumb=document.querySelector(`.folio-thumb[data-art-key="${key}"]`);
     // Desktop shares the active full painting; mobile shares its row thumbnail.
@@ -38,7 +41,7 @@
     const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download')||calm.matches)return;
     let target;try{target=new URL(a.href,location.href)}catch(_){return}
     if(target.origin!==location.origin||target.pathname===location.pathname)return;
-    const key=basename(target.href);if(![...workKeys,...caseKeys,'work'].includes(key))return;
+    const key=basename(target.href);if(![...workKeys,...caseKeys,...indexKeys].includes(key))return;
     const h=hero();
     // Links into a specific subsection should behave as normal reading navigation.
     if(target.hash&&!isWork(target.href))return;
@@ -49,7 +52,7 @@
     if(onScreen(el)){
       const r=el.getBoundingClientRect();
       if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight){
-        try{sessionStorage.setItem('kathy:shared:v31',JSON.stringify({target:target.pathname,source:location.pathname,key:key==='work'?h?.dataset.shareHero:key,rect:{x:r.x,y:r.y,w:r.width,h:r.height},at:Date.now(),vw:innerWidth,vh:innerHeight}))}catch(_){}
+        try{sessionStorage.setItem('kathy:shared:v31',JSON.stringify({target:target.pathname,source:location.pathname,key:isIndex(key)?h?.dataset.shareHero:key,rect:{x:r.x,y:r.y,w:r.width,h:r.height},at:Date.now(),vw:innerWidth,vh:innerHeight}))}catch(_){}
       }
     }
   },true);
@@ -58,10 +61,10 @@
     const destination=e.activation?.entry?.url||clicked?.target;if(!destination)return;
     const key=basename(destination),current=basename(location.href);
     let el=null;
-    if(current==='work'){
+    if(isIndex(current)){
       if(clicked?.key===key)el=clicked.el;
       else if(e.activation?.navigationType==='traverse')el=workKeys.includes(key)?galleryArt(key):caseKeys.includes(key)?cardArt(key):null;
-    }else if(key==='work')el=hero();
+    }else if(isIndex(key))el=hero();
     else if(clicked?.key===key)el=clicked.el;
     if(el)setName(el,e.viewTransition);
   });
@@ -74,14 +77,14 @@
     let hint=null;try{hint=JSON.parse(sessionStorage.getItem('kathy:shared:v31')||'null')}catch(_){}
     const matching=hint&&hint.target===location.pathname&&Date.now()-hint.at<4500;
     let el=null;
-    if(here==='work'){
+    if(isIndex(here)){
       const hash=anchorKey(location.href),key=workKeys.includes(hash)?hash:previous;
       if(workKeys.includes(key)){
         // The gallery's normal hash handling locates the selected scene; do it before the snapshot.
         if(location.hash.startsWith('#gallery-'))window.kathyFolio?.locate(workKeys.indexOf(key));
         el=galleryArt(key);
       }else if(caseKeys.includes(key))el=cardArt(key);
-    }else if(!location.hash&&[...workKeys,...caseKeys].includes(here)&&(matching||window.navigation?.activation?.navigationType==='traverse'&&previous==='work'))el=hero();
+    }else if(!location.hash&&[...workKeys,...caseKeys].includes(here)&&(matching||window.navigation?.activation?.navigationType==='traverse'&&isIndex(previous)))el=hero();
     if(el)setName(el,e.viewTransition);
     try{sessionStorage.removeItem('kathy:shared:v31')}catch(_){}
   });
@@ -91,8 +94,8 @@
     if(calm.matches||!Element.prototype.animate)return;
     let hint;try{hint=JSON.parse(sessionStorage.getItem('kathy:shared:v31')||'null');sessionStorage.removeItem('kathy:shared:v31')}catch(_){return}
     if(nativeArrival||!hint||hint.target!==location.pathname||Date.now()-hint.at>4500||Math.abs(innerWidth-hint.vw)>50||Math.abs(innerHeight-hint.vh)>80)return;
-    const here=basename(location.href);const dest=here==='work'?(workKeys.includes(hint.key)?galleryArt(hint.key):cardArt(hint.key)):hero();
-    if(!visible(dest)||here!=='work'&&dest.dataset.shareHero!==hint.key)return;
+    const here=basename(location.href);const dest=isIndex(here)?(workKeys.includes(hint.key)?galleryArt(hint.key):cardArt(hint.key)):hero();
+    if(!visible(dest)||!isIndex(here)&&dest.dataset.shareHero!==hint.key)return;
     const end=dest.getBoundingClientRect(),start=hint.rect;if(end.width<1||end.height<1||end.bottom<0||end.top>innerHeight||!start.w||!start.h)return;
     const ghost=dest.cloneNode();ghost.removeAttribute('id');ghost.removeAttribute('data-share-hero');ghost.setAttribute('aria-hidden','true');
     Object.assign(ghost.style,{position:'fixed',left:end.left+'px',top:end.top+'px',width:end.width+'px',height:end.height+'px',maxWidth:'none',maxHeight:'none',margin:'0',objectFit:'cover',borderRadius:'7px',transformOrigin:'0 0',zIndex:'999',pointerEvents:'none',opacity:'1'});

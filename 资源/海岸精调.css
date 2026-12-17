@@ -1,0 +1,102 @@
+/* 3.3 — Coastal editorial, with a quiet macaron palette. The paper and ink stay constant. */
+:root{
+  --pastel-peach:#f2e2d9; --pastel-blue:#e0e9ee; --pastel-mint:#e1ebe3;
+  --pastel-lavender:#e9e4ef; --pastel-sand:#f2ead7;
+  --paper-line:#dcd7ce;
+}
+/* Home: use type, composition and a deliberate rule rather than more decoration. */
+body.page-home .coastal-home{max-width:1510px;padding-bottom:clamp(24px,5vh,64px)}
+body.page-home .home-mast{height:76px;border-bottom:1px solid var(--paper-line);position:relative}
+body.page-home .home-brand{font-size:23px}
+body.page-home .home-edition{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--latin);font-size:10px;letter-spacing:.17em;color:var(--body2);white-space:nowrap}
+body.page-home .home-stage{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(38px,6vw,100px);padding-top:clamp(18px,3.5vh,48px);padding-bottom:0;align-content:center}
+body.page-home .home-art{height:min(70svh,690px);min-height:310px;border-radius:3px}
+body.page-home .home-art img{object-position:86% 50%}
+body.page-home .home-identity{max-width:590px;min-width:0;padding:0}
+body.page-home .home-greeting,html[lang=en] body.page-home .home-greeting{display:block;font-size:inherit;line-height:1.05;margin:0 0 clamp(22px,3.5vw,46px);letter-spacing:normal;white-space:normal;text-wrap:initial}
+body.page-home .home-greeting .home-prefix{display:block;font-family:var(--sans, sans-serif)!important;font-size:clamp(17px,1.55vw,23px);font-weight:400;color:var(--body2);margin:0 0 15px;letter-spacing:.015em}
+body.page-home .home-greeting .home-name{display:block;color:var(--marine);font-size:clamp(62px,7vw,108px);line-height:1.06;letter-spacing:-.065em;white-space:normal;margin:0;text-wrap:balance}
+html[lang=en] body.page-home .home-greeting .home-name{font-size:clamp(56px,6.25vw,96px)}
+body.page-home .home-name small{font-size:.45em;color:var(--rust);letter-spacing:-.045em;white-space:nowrap;margin-left:.13em}
+body.page-home .home-message{border-top:1px solid var(--paper-line);padding-top:clamp(22px,3vw,36px)}
+body.page-home .home-slogan,html[lang=en] body.page-home .home-slogan{font-size:clamp(25px,2.65vw,41px);line-height:1.48;letter-spacing:-.045em;max-width:17em;padding-left:.58em}
+html[lang=en] body.page-home .home-slogan{font-size:clamp(24px,2.5vw,38px);letter-spacing:-.035em;line-height:1.35}
+body.page-home .home-slogan .slogan-quote{opacity:.34;font-size:2.55em;top:-.34em}
+body.page-home .home-links{margin-top:clamp(24px,3.6vw,48px);gap:clamp(20px,3vw,40px)}
+body.page-home .home-links a{border-color:#aeb5b3;font-weight:500;padding:10px 0;min-height:44px;gap:20px}
+body.page-home .home-links a:hover{border-color:var(--rust)}
+/* Eight equally weighted capability groups; typography stays more important than tags. */
+body .skill-index{gap:24px clamp(24px,3vw,44px)}
+body .skill-family:last-child{grid-column:auto}
+body .skill-tags :is(a,span){background:#eeeae2}
+body .skill-tags a{background:#e7ebe5}
+body .skill-tags a:hover{background:#eedfd1}
+body .campus{display:block;width:100%;min-width:0}
+body .campus .school-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,48px)}
+body .campus .school-list article,body .campus .school-list article+article{padding:0 0 20px;margin:0;border-bottom:1px solid var(--line);background:none;min-width:0}
+body .campus .school-list small{display:block;margin-bottom:12px;color:var(--rust);font-variant-numeric:tabular-nums}
+body .campus .school-list h3{margin:0 0 7px}
+body .campus .school-list h4{margin:0 0 9px;line-height:1.6}
+body .campus .school-list p{margin:0;color:var(--body2)}
+/* A quiet three-step rhythm: number, existing illustration, heading, explanation. */
+body .approach li{border-top:1px solid var(--paper-line);padding-top:15px;position:relative;min-width:0}
+body .approach-number{font-family:var(--latin);font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--rust);display:block;margin-bottom:10px}
+body .approach li>svg{margin-bottom:13px}
+/* Detail pages: one family per topic. No large coloured background or competing palette. */
+body[data-palette=peach]{--topic-soft:var(--pastel-peach);--topic-ink:#854a39;--topic-border:#e1cbbd}
+body[data-palette=blue]{--topic-soft:var(--pastel-blue);--topic-ink:#3e657a;--topic-border:#cbdbe4}
+body[data-palette=mint]{--topic-soft:var(--pastel-mint);--topic-ink:#416b57;--topic-border:#cbded0}
+body[data-palette=lavender]{--topic-soft:var(--pastel-lavender);--topic-ink:#65567e;--topic-border:#d9cfe4}
+body[data-palette=sand]{--topic-soft:var(--pastel-sand);--topic-ink:#79613b;--topic-border:#e2d5b7}
+body.page-detail .story .stamp{background:var(--topic-soft);color:var(--topic-ink)}
+body.page-detail .story :is(.ideas,.notes-grid,.release-loop) > :nth-child(3n+2) .stamp{background:var(--pastel-blue);color:#3e657a}
+body.page-detail .story :is(.ideas,.notes-grid,.release-loop) > :nth-child(3n+3) .stamp{background:var(--pastel-mint);color:#416b57}
+body.page-detail[data-palette=blue] .story :is(.ideas,.notes-grid,.release-loop) > :nth-child(3n+2) .stamp{background:var(--pastel-peach);color:#854a39}
+body.page-detail[data-palette=mint] .story :is(.ideas,.notes-grid,.release-loop) > :nth-child(3n+3) .stamp{background:var(--pastel-lavender);color:#65567e}
+body.page-detail .story .notes-grid>div{background:color-mix(in srgb,var(--topic-soft) 58%,var(--paper));border:1px solid var(--topic-border);border-radius:7px}
+body.page-detail .story .notes-grid>div:nth-child(even){background:color-mix(in srgb,var(--pastel-blue) 55%,var(--paper));border-color:#d5dfe3}
+body.page-detail .story .still-life:not(:has(.clip,.round-plot)){background:color-mix(in srgb,var(--topic-soft) 66%,var(--paper))}
+body.page-detail .story .switch-keys{background:color-mix(in srgb,var(--topic-soft) 60%,var(--paper));border:1px solid var(--topic-border)}
+body.page-detail .story .switch-keys button[aria-pressed=true] .glyph{color:var(--topic-ink)}
+body.page-detail .story .switch-keys .marker{background:var(--paper)}
+body.page-detail .story .decide{background:color-mix(in srgb,var(--topic-soft) 64%,var(--paper));border-color:var(--topic-border);border-left:3px solid var(--topic-border)}
+body.page-detail .story .decide h2{color:var(--topic-ink)}
+body.page-detail .story .decide .more{border-color:var(--topic-border)}
+body.page-cases .essay .experiment{background:color-mix(in srgb,var(--topic-soft) 42%,var(--paper));border-color:var(--topic-border)}
+body.page-cases .essay .experiment .actions button[aria-pressed=true]{background:var(--topic-ink);border-color:var(--topic-ink);color:#fffdf9}
+body.page-cases .essay .finding{border-color:var(--topic-border)}
+body.page-cases .essay .finding strong{color:var(--topic-ink)}
+/* Preserve actual media/device backgrounds and the existing data-visualisation colours. */
+@media(max-width:1000px) and (min-width:761px){body.page-home .home-stage{gap:35px}body.page-home .home-greeting .home-name{font-size:clamp(54px,7vw,76px)}html[lang=en] body.page-home .home-greeting .home-name{font-size:clamp(47px,6.3vw,67px)}}
+@media(max-width:760px){
+ body.page-home .home-mast{height:63px}body.page-home .home-brand{font-size:20px}body.page-home .home-edition{display:none}
+ body.page-home .home-stage{grid-template-columns:minmax(0,1fr);gap:25px;padding-top:16px;align-content:start}
+ body.page-home .home-art{height:clamp(220px,35svh,330px);min-height:0;grid-row:1;grid-column:1}
+ body.page-home .home-art img{object-position:78% 50%}
+ body.page-home .home-identity{grid-row:2;grid-column:1;padding:0 0 12px;max-width:none}
+ body.page-home .home-greeting,html[lang=en] body.page-home .home-greeting{margin-bottom:20px}
+ body.page-home .home-greeting .home-prefix{font-size:16px;margin-bottom:8px}
+ body.page-home .home-greeting .home-name,html[lang=en] body.page-home .home-greeting .home-name{font-size:clamp(49px,12vw,73px);text-wrap:normal}
+ body.page-home .home-message{padding-top:18px}
+ body.page-home .home-slogan,html[lang=en] body.page-home .home-slogan{font-size:clamp(22px,5.8vw,30px);line-height:1.46}
+ body.page-home .home-links{margin-top:20px;gap:22px}
+ body.page-home .home-links a{gap:9px}
+ body .campus .school-list{grid-template-columns:1fr;gap:22px}
+ body .approach li{grid-template-columns:65px minmax(0,1fr);padding-top:12px;gap:5px 15px}
+ body .approach-number{grid-column:1;grid-row:1;margin:0}
+ body .approach li>svg{grid-column:1;grid-row:2/5;margin:0}
+ body .approach h3{grid-column:2;grid-row:1/3}body .approach b{grid-column:2;grid-row:3}body .approach p{grid-column:2;grid-row:4}
+}
+@media(prefers-reduced-motion:reduce){body.page-home .home-art:hover img{transform:none!important}}
+/* Readable static index for short desktop viewports and reduced motion. */
+@media (prefers-reduced-motion:reduce), (min-width:900px) and (max-height:619px){
+ body .folio-track{height:auto!important}
+ body .folio-stage{position:relative!important;top:auto!important;height:auto!important;grid-template-columns:minmax(0,1fr)}
+ body .folio-art{display:none}body .folio-index{display:block}
+ body .folio-row{grid-template-columns:clamp(84px,11vw,122px) minmax(0,1fr) 38px;grid-template-rows:auto auto;gap:7px 18px;padding:16px 0;align-items:center;min-height:0}
+ body .folio-row .folio-thumb{display:block;width:100%;height:auto;max-height:122px;aspect-ratio:1;object-fit:cover;grid-row:1/3;grid-column:1;border-radius:4px}
+ body .folio-row .folio-pick{display:flex;align-items:flex-start;height:auto;width:auto;padding:0;grid-row:1;grid-column:2;gap:10px;pointer-events:auto;cursor:pointer}
+ body .folio-row .folio-mobile-summary{display:block;grid-row:2;grid-column:2;margin:0;padding:0;color:var(--body2);font-size:13px;line-height:1.65}
+ body .folio-row .folio-go{grid-row:1/3;grid-column:3;width:34px;height:34px;background:transparent!important}
+ body .folio-row.is-active .folio-name{color:var(--marine)}
+}

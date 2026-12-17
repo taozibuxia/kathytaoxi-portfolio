@@ -11,28 +11,75 @@
     if(calm.matches||!canAnimate||!el||!el.getClientRects().length)return null;
     const a=el.animate(frames,{easing:ease,...options});motions.add(a);a.finished.then(()=>{motions.delete(a);a.cancel()},()=>motions.delete(a));return a;
   }
-  function lift(el,delay=0,dist=17){return move(el,[{opacity:.12,translate:`0 ${dist}px`},{opacity:1,translate:'0 0'}],{duration:650,delay,fill:'backwards'});}
+  function lift(el,delay=0,dist=25){return move(el,[{opacity:0,translate:`0 ${dist}px`},{opacity:1,translate:'0 0'}],{duration:680,delay,fill:'backwards'});}
   calm.addEventListener?.('change',()=>{if(calm.matches)for(const a of motions)a.finish()});
-  // Reveal sections in editorial order. Never conceal anything until it enters the viewport.
-  if(!calm.matches&&canAnimate){
-    const nodes=new Set();
-    const add=s=>all(s).forEach(e=>nodes.add(e));
-    add('.biography>section:not(#about) > .panel-title,.skill-family,.chronicle article,.approach li,.campus>*,#insights .thought,.journal-links .note-entry');
-    add('.work-cover>*,.results2>h2,.results2 .metric-line,.folio-heading,.case-tile,.collection-card');
-    add('.page-detail #projects > .chapter > h2,.page-detail #projects > .chapter > .lead,.page-detail #projects > .chapter > .visual,.page-detail #projects > .chapter > .decide,.page-detail #projects > .chapter > .public-shelf,.page-detail #projects > .chapter > .more-read');
-    add('.page-cases .two-col article section,.page-cases .case-public,.direction-bottom .direction-step,.case-bottom .case-step');
-    add('.archive-heading,.filter-row');
-    const observer=new IntersectionObserver(entries=>{
-      let visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
-      visible.forEach((entry,i)=>{observer.unobserve(entry.target);if(calm.matches||entry.boundingClientRect.bottom<0)return;lift(entry.target,Math.min(i,4)*52,entry.target.matches('h2')?12:17)});
-    },{rootMargin:'0px 0px -22px 0px',threshold:0.015});
-    nodes.forEach(el=>observer.observe(el));
-    // Header content is not hidden during image transfer. Its stagger ends in under 0.8s.
-    const hero=$('.frontispiece')||$('.essay .issue');if(hero){
-      const children=hero.matches('.frontispiece')?[...hero.querySelectorAll('.synopsis h1,.synopsis p,.headline-facts')]:[...hero.querySelectorAll('.kicker,h1,p,.evidence-link')];
-      children.forEach((el,i)=>lift(el,i*65,12));
+  // Re-arm only after leaving a padded viewport. Reverse scrolling works without
+  // flicker at the edge; no content is hidden while waiting for a reveal.
+  const armed=new WeakSet(),running=new WeakMap(),covers=new Set(),counts=new WeakMap();
+  function cancel(el){for(const a of running.get(el)||[])a?.cancel();running.delete(el);}
+  function count(el,delay){
+    all('[data-count]',el).forEach((label,index)=>{
+      const raw=label.dataset.count,value=Number(raw);if(!Number.isFinite(value))return;
+      counts.get(label)?.();const digits=raw.includes('.')?raw.split('.')[1].length:0;
+      const start=performance.now()+delay+index*35,duration=720;
+      const width=label.getBoundingClientRect().width;label.style.minWidth=width+'px';let frame;
+      const finish=()=>{cancelAnimationFrame(frame);label.textContent=raw;label.style.minWidth='';counts.delete(label)};counts.set(label,finish);
+      label.textContent=Number(0).toFixed(digits);
+      const tick=now=>{const t=calm.matches?1:Math.max(0,Math.min(1,(now-start)/duration));if(t===1){finish();return;}label.textContent=(value*(1-(1-t)**3)).toFixed(digits);frame=requestAnimationFrame(tick)};
+      frame=requestAnimationFrame(tick);
+    });
+  }
+  function appear(el,delay=0){
+    if(!armed.has(el)||calm.matches)return;armed.delete(el);cancel(el);const animations=[];
+    const show=(target,wait=0,dist=16)=>animations.push(lift(target,delay+wait,dist));
+    if(el.matches('.approach')){
+      // Three stages are intentionally staggered rather than revealed as a single block.
+      all(':scope > li',el).forEach((li,i)=>show(li,i*230,26));
+    }else if(el.matches('.folio-stage')){
+      const art=$('.folio-art',el);if(art?.getClientRects().length)show(art,0,32);
+      all('.folio-row',el).forEach((row,i)=>show(row,90+i*95,24));
+    }else if(el.matches('.notes-grid,.ideas,.release-loop')){
+      [...el.children].forEach((item,i)=>show(item,Math.min(i,4)*95,22));
+    }else if(covers.has(el)){
+      animations.push(move(el,[{opacity:.08,clipPath:'inset(0 12% 0 12% round 5px)'},{opacity:1,clipPath:'inset(0 0 0 0 round 5px)'}],{duration:780,delay,fill:'backwards'}));
+      const img=$('img',el);if(img)animations.push(move(img,[{scale:1.045},{scale:1}],{duration:950,delay,fill:'backwards'}));
+    }else if(el.matches('.case-tile')){
+      show(el,0,18);const img=$('.case-art img',el);if(img)animations.push(move(img,[{scale:1.04},{scale:1}],{duration:840,delay,fill:'backwards'}));
+    }else show(el,0,el.matches('h1,h2,.panel-title,.headrow,.folio-heading')?20:25);
+    running.set(el,animations);
+    if(el.matches('.results2 .metric-line a'))count(el,delay+60);
+  }
+  if(canAnimate&&'IntersectionObserver' in window){
+    const nodes=new Set();const add=selector=>all(selector).forEach(el=>nodes.add(el));
+    add('.page-directions .direction-card');
+    add('.work-cover h1,.work-cover p,.work-cover figure,.results2>h2,.results2 .metric-line a,.results2 .definition,.folio-heading,#selected>h2,.case-tile,#collection .headrow,#collection .collection-card,#collection .text-link');
+    add('.portrait-page h1,.portrait-page b,.portrait-page p,.portrait-page .portrait,.biography>section:not(#about)>.panel-title,.skill-family,.biography #experience blockquote,.chronicle article,.campus .school-list article,#insights .thought,.journal-links .note-entry,.manifesto');
+    add('.page-detail #projects > .chapter > :is(h2,h3,p,.lead,.visual,.decide,.public-shelf,.more-read,.field-figure,.work-sample)');
+    add('.page-detail .chapter .notes-grid,.page-detail .chapter .ideas,.page-detail .chapter .release-loop');
+    add('.page-cases .two-col article section,.page-cases .case-public,.direction-bottom .direction-step,.case-bottom .case-step,.archive-heading h1,.archive-heading .kicker,.archive-heading p');
+    add('.frontispiece .synopsis h1,.frontispiece .synopsis p,.frontispiece .headline-facts,.frontispiece figure,.essay .issue>img,.essay .issue h1,.essay .issue p,.essay .issue .evidence-link');
+    all('.work-cover figure,.portrait-page .portrait,.frontispiece figure,.essay .issue>img').forEach(el=>covers.add(el));
+    const grouped=matchMedia('(min-width:900px) and (min-height:620px) and (prefers-reduced-motion:no-preference)');
+    const observed=new Set();
+    const entry=new IntersectionObserver(entries=>{
+      const incoming=entries.filter(e=>e.isIntersecting&&armed.has(e.target)).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
+      incoming.forEach((e,i)=>appear(e.target,Math.min(i,4)*55));
+    },{rootMargin:'0px 0px -18px 0px',threshold:.06});
+    const exit=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(!e.isIntersecting){cancel(e.target);armed.add(e.target);all('[data-count]',e.target).forEach(label=>counts.get(label)?.());}
+    }),{rootMargin:'100px 0px 100px 0px',threshold:0});
+    function setup(){
+      for(const el of observed){entry.unobserve(el);exit.unobserve(el);cancel(el)}observed.clear();
+      const current=new Set(nodes);all(grouped.matches?'.folio-stage,.approach':'.folio-row,.approach > li').forEach(el=>current.add(el));
+      for(const el of current){
+        if([...current].some(parent=>parent!==el&&parent.contains(el)))continue;
+        armed.add(el);observed.add(el);entry.observe(el);exit.observe(el);
+      }
     }
-    const portrait=$('.portrait-page');if(portrait)all('h1,b,p',portrait).slice(0,4).forEach((el,i)=>lift(el,i*60,12));
+    setup();grouped.addEventListener?.('change',setup);
+    calm.addEventListener?.('change',()=>{if(calm.matches){for(const el of observed){cancel(el);all('[data-count]',el).forEach(label=>counts.get(label)?.());}}else setup()});
+    window.addEventListener('pageshow',e=>{if(e.persisted)setup()});
+    document.addEventListener('focusin',e=>{for(const el of observed)if(el.contains(e.target)){cancel(el);armed.delete(el)}});
   }
   // In-flow accordions. Native <details> remains the fallback for keyboard and no-JS readers.
   const active=new WeakMap();
@@ -72,7 +119,7 @@
   if(canAnimate&&!calm.matches){
     const panelObserver=new MutationObserver(records=>{
       const shown=new Set();records.forEach(r=>{const el=r.target;if(r.attributeName==='hidden'&&!el.hidden&&el.matches('[data-choice-panel],.switch-body,[data-experiment-panel]'))shown.add(el)});
-      shown.forEach(el=>move(el,[{opacity:.25,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:390,fill:'backwards'}));
+      shown.forEach(el=>move(el,[{opacity:.08,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:530,fill:'backwards'}));
     });
     all('[data-choice-panel],.switch-body,[data-experiment-panel]').forEach(el=>panelObserver.observe(el,{attributes:true,attributeFilter:['hidden']}));
   }

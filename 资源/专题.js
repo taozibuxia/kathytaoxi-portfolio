@@ -62,10 +62,7 @@
   for(const group of document.querySelectorAll('.ideas,.milestones,.release-loop,.pack-art,.notes-grid,.brief-sheet,.releases')){
     [...group.children].forEach((child,i)=>child.style.setProperty('--i',i));
   }
-  const enter=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('seen');enter.unobserve(entry.target);}
-  }),{rootMargin:'0px 0px 90px 0px'});
-  document.querySelectorAll('.visual').forEach(node=>enter.observe(node));
+
 })();
 
 // 从页首成果或外部锚点直接阅读功能清单，普通浏览时保持折叠。

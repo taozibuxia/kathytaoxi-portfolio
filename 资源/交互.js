@@ -19,7 +19,7 @@
   menu.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
   });
-  nav.addEventListener("click", closeMenu);
+  nav.addEventListener("click", (event) => { if (event.target.closest("a[href]")) closeMenu(); });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       closeMenu();
@@ -154,6 +154,7 @@
     previous.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= maxScroll() - 2;
     controls.hidden = maxScroll() < 3;
+    if (playback) playback.disabled = maxScroll() < 3;
   }
   function slide(direction) {
     const start = track.getBoundingClientRect().left;
@@ -211,12 +212,12 @@
       ignoreClick = false;
     }
   }, true);
-  let playing = false;
+  let playing = !!playback && !reduced.matches;
   let inView = false;
   let hovering = false;
   let direction = 1;
   let timer;
-  let delay = 1100;
+  let delay = 3200;
   function spotlight() {
     const start = track.getBoundingClientRect().left;
     const first = cards.find(card => card.getBoundingClientRect().left >= start - 3);
@@ -227,9 +228,9 @@
   function scheduleAdvance() {
     clearTimeout(timer);
     if (!playing || !inView || hovering || document.hidden || !maxScroll()) return;
-    if (track.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) return;
+    if (region.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) return;
     timer = setTimeout(() => {
-      delay = 1750;
+      delay = 3600;
       if (track.scrollLeft >= maxScroll() - 2) direction = -1;
       if (track.scrollLeft <= 2) direction = 1;
       slide(direction);

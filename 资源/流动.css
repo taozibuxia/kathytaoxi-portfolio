@@ -1,0 +1,142 @@
+/* 3.2 — Coastal motion. Preserve the editorial palette and reduce visual friction. */
+:root{--reveal-ease:cubic-bezier(.22,1,.36,1);--flow-gap:clamp(48px,5.5vw,82px)}
+/* The artwork is a continuous opening, with a real final position in the grid. */
+body.page-home .home-stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5.2vw,85px)}
+body.page-home .home-art{grid-column:1;grid-row:1;height:min(70svh,720px);min-height:300px}
+body.page-home .home-identity{grid-column:2;grid-row:1;align-self:center;padding:0 0 1.2vh}
+body.page-home .home-art img{object-position:88% 50%}
+body.page-home .home-greeting{font-size:clamp(35px,3.85vw,61px);text-wrap:balance}
+body.page-home .home-greeting span{white-space:nowrap}
+html[lang=en] body.page-home .home-greeting{font-size:clamp(37px,4.2vw,65px)}
+.sail-intro{display:none;position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:9999;pointer-events:none;overflow:hidden;background:var(--paper);isolation:isolate;contain:layout paint}
+.sail-intro img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;border-radius:0!important}
+html.sail-intro-ready .sail-intro{display:block}
+html.sail-intro-ready .home-art{visibility:hidden}
+html.sail-intro-ready :is(.home-mast,.home-greeting,.home-slogan,.home-links a){opacity:0}
+html.sail-intro-ready.sail-art-settled .sail-intro{display:none}
+html.sail-intro-ready.sail-art-settled .home-art{visibility:visible}
+/* JS adds the pending state only when the observer is available. Nothing is hidden without JS. */
+body .reveal-pending{opacity:0;translate:0 20px}
+body .reveal-pending.reveal-art{translate:0 0}
+body .work-cover figure{isolation:isolate;position:relative}
+body .work-cover figure img{width:100%;height:100%;object-fit:cover}
+body .results2 .metric-line strong b{display:inline-block;min-width:0;font-variant-numeric:tabular-nums lining-nums}
+body .results2 .metric-line strong{white-space:nowrap}
+/* A shorter pinned passage lets the final artwork release into the next chapter. */
+body.page-work #selected{padding-top:var(--flow-gap);padding-bottom:clamp(50px,6vw,90px)}
+body.page-work #selected h2{margin-bottom:clamp(15px,1.8vw,26px)}
+body .folio-scene{transition:opacity .37s cubic-bezier(.4,0,.25,1),visibility .37s}
+body .folio-scene img{transform:scale(1.018);transition:transform .66s var(--reveal-ease)}
+body .folio-scene.is-active img{transform:scale(1)}
+body .folio-scene figcaption{transform:translateY(8px);transition:transform .44s var(--reveal-ease),opacity .25s ease}
+body .folio-scene.is-active figcaption{transition-delay:.025s}
+body .folio-row .folio-copy{transition:transform .28s var(--reveal-ease)}
+body .folio-row.is-active .folio-copy{transform:translateX(2px)}
+body .case-grid{margin-top:20px;gap:clamp(22px,2.7vw,36px) clamp(18px,2vw,28px)}
+body .case-tile{overflow:hidden;transition:transform .32s var(--reveal-ease),color .25s,border-color .25s}
+body .case-tile:focus-visible{outline-offset:3px}
+body .case-art img{transition:transform .75s var(--reveal-ease)}
+/* The selection is a quiet filmstrip, not a second gallery of large boxes. */
+body.page-work .libband .wrap.block{padding-top:clamp(43px,5vw,75px)}
+body.page-work .libband .headrow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+body.page-work .libband .headrow h2{margin:0!important}
+body.page-work .libband .rail-controls{position:static;display:flex;align-items:center;gap:7px;flex:none}
+body.page-work .libband .rail-controls[hidden]{display:none}
+body.page-work .libband .rail-controls button{width:35px;height:35px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:15px;background:transparent;color:var(--marine);border:1px solid var(--line);box-shadow:none;line-height:1}
+body.page-work .libband .rail-controls button:not(:disabled):hover{color:var(--rust);border-color:var(--rust);background:var(--sand)}
+body.page-work .libband .rail-controls button:disabled{opacity:.35}
+body.page-work .libband .rail-playback{font-size:13px}
+body.page-work .collection-track{scroll-snap-type:x mandatory;scroll-padding-inline:0;overscroll-behavior-x:contain;gap:18px;align-items:stretch;padding:3px 0 13px;touch-action:pan-x pan-y}
+body.page-work .collection-card{flex:0 0 clamp(210px,22vw,285px);width:clamp(210px,22vw,285px);min-width:0;scroll-snap-align:start;border:1px solid var(--line);box-shadow:none;background:transparent}
+body.page-work .collection-track .collection-card.spotlight{border-color:var(--line);box-shadow:none}
+body.page-work .collection-card .rail-art{aspect-ratio:16/9}
+body.page-work .collection-label h3{margin:0 0 4px}
+/* More complete capability atlas, with plain text for skills without a case-study link. */
+body .skill-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,3vw,44px)}
+body .skill-family{min-width:0;padding:0 0 20px;border-bottom:1px solid var(--line)}
+body .skill-family h3{font-weight:500;font-size:16px;line-height:1.5;margin:0 0 13px;letter-spacing:0}
+body .skill-tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 8px}
+body .skill-tags :is(a,span){font-size:13px;line-height:1.5;font-weight:400;display:inline-flex;max-width:100%;align-items:center;white-space:normal;overflow-wrap:anywhere;padding:5px 9px;border-radius:3px;background:#eeeae2;color:var(--body2);text-decoration:none}
+body .skill-tags a{background:#eae9e1;transition:background .22s,color .22s}
+body .skill-tags a:hover{background:#eedfd1;color:var(--rust);text-decoration:none}
+body .skill-family.skill-ai{grid-column:1/-1;padding:18px 21px 21px;border:0;border-radius:5px;background:#e7eeea}
+@media(min-width:761px){body .skill-family:last-child{grid-column:1/-1}}
+body .skill-ai h3{color:var(--marine)}
+body .skill-ai .skill-tags :is(a,span){background:#f7f8f2}
+body .skill-ai .skill-tags a:hover{background:#eedfd1}
+/* Eight groups fit an editorial index rather than a dense tag cloud. */
+body .biography #skills{align-items:start}
+body .biography>section:not(#about){scroll-margin-top:calc(var(--mast-height) + 38px)}
+/* Small screens have an independent composition. No sticky stage or squeezed headline. */
+@media(max-width:899px),(max-height:619px){
+ body .folio-row .folio-pick{pointer-events:auto;cursor:pointer}
+ body .folio-row.is-active .folio-copy{transform:none}
+}
+@media(max-width:760px){
+ :root{--edge:clamp(17px,5vw,23px);--flow-gap:45px}
+ body.page-home .home-stage{grid-template-columns:minmax(0,1fr);gap:clamp(26px,4vh,42px);padding-top:6px;align-content:start}
+ body.page-home .home-art{grid-column:1;grid-row:1;height:clamp(218px,38svh,375px);min-height:0;width:100%;border-radius:5px}
+ .sail-intro img{object-position:85% 50%}
+ body.page-home .home-identity{grid-column:1;grid-row:2;padding:0 0 16px}
+ body.page-home .home-greeting,html[lang=en] body.page-home .home-greeting{font-size:clamp(32px,8.6vw,46px);margin:0 0 21px;line-height:1.28}
+ body.page-home .home-slogan,html[lang=en] body.page-home .home-slogan{font-size:clamp(22px,5.8vw,30px);line-height:1.5}
+ body.page-home .home-links{margin-top:22px;gap:25px}
+ body.page-home .home-links a{font-size:14px;min-height:44px;gap:12px}
+ body .biography .portrait-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,34%);gap:14px 17px;align-items:start;padding:35px 0 31px}
+ body .biography .portrait-page>div{display:contents}
+ body .portrait-page h1{grid-column:1;grid-row:1;font-size:clamp(40px,10.6vw,55px);margin:0;align-self:end;line-height:1.12;letter-spacing:-.05em}
+ body .portrait-page h1 span{display:block;font-size:.44em;line-height:1.25;letter-spacing:-.04em;margin:8px 0 0}
+ html[lang=en] body .portrait-page h1{font-size:clamp(33px,9.5vw,49px)}
+ body .portrait-page b{grid-column:1;grid-row:2;line-height:1.6;font-size:12px;font-weight:450;margin:0;align-self:start}
+ body .biography .portrait-page .portrait{grid-column:2;grid-row:1/3;max-width:none;width:100%;margin:0;align-self:center;justify-self:end}
+ body .biography .portrait-page .portrait img{aspect-ratio:4/5;object-position:center 35%}
+ body .portrait-page p{grid-row:3;grid-column:1/-1;margin:8px 0 0;font-size:15px;line-height:1.9;max-width:none}
+ body .biography .bio-nav{padding:8px 0;gap:5px;scrollbar-width:none}
+ body .biography .bio-nav a{min-height:35px;display:flex;align-items:center;font-size:12px;padding-inline:9px}
+ body .biography>section:not(#about),body .biography #skills{padding-block:40px;gap:20px}
+ body .skill-index{grid-template-columns:1fr;gap:20px}
+ body .skill-family{padding-bottom:16px}
+ body .skill-family h3{font-size:15px;margin-bottom:10px}
+ body .skill-tags{gap:6px}
+ body .skill-tags :is(a,span){font-size:12.5px;padding:5px 8px}
+ body .skill-family.skill-ai{padding:15px 12px 17px;grid-column:auto}
+ body .work-cover{padding:31px 0 37px;gap:22px}
+ body .work-cover h1,html[lang=en] body .work-cover h1{font-size:clamp(44px,11vw,58px);margin:0 0 15px}
+ body .work-cover p{font-size:15px;line-height:1.85}
+ body .work-cover .work-role{font-size:13px;line-height:1.75}
+ body .work-cover figure{aspect-ratio:1.55}
+ body.page-work .results2 .metric-line:first-of-type strong{font-size:clamp(35px,9.8vw,45px)}
+ body.page-work .results2 .metric-line:first-of-type a{grid-template-columns:minmax(110px,41%) minmax(0,1fr);gap:12px;padding:15px 0}
+ body.page-work .results2 .metric-line a>span{font-size:12.5px;line-height:1.6}
+ body.page-work .results2 .metric-line:last-of-type{gap:18px 0}
+ body .folio-row{grid-template-columns:clamp(81px,25vw,110px) minmax(0,1fr) 26px;gap:7px 12px;padding:19px 0;align-items:start}
+ body .folio-row .folio-thumb{width:100%;height:auto;aspect-ratio:4/5;align-self:center;grid-column:1;grid-row:1/3}
+ body .folio-row .folio-pick{display:flex;grid-column:2/4;grid-row:1;gap:7px;min-height:44px;padding-right:25px;align-items:flex-start;position:relative}
+ body .folio-row .folio-name,html[lang=en] body .folio-row .folio-name{font-size:16px;line-height:1.45;font-weight:500}
+ body .folio-row .folio-copy{gap:5px}
+ body .folio-row .folio-stat{font-size:11.5px;line-height:1.55}
+ body .folio-row .folio-n{font-size:11px;line-height:1.4;padding-top:5px}
+ body .folio-row .folio-mobile-summary{grid-column:2/4;grid-row:2;margin:0;padding:0;font-size:12.5px;line-height:1.7}
+ body .folio-row .folio-go{grid-column:3;grid-row:1;align-self:start;width:26px;height:30px;z-index:2}
+ body .folio-row .folio-go svg{width:20px;height:20px}
+ body.page-work #selected{padding-top:45px;padding-bottom:45px}
+ body .case-grid{grid-template-columns:1fr;gap:17px;margin-top:15px}
+ body .case-tile .case-art{aspect-ratio:2.05}
+ body .case-tile-body{padding:16px 17px;gap:8px}
+ body .case-tile h3{font-size:21px;line-height:1.4}
+ body .case-tile p{font-size:13.5px;line-height:1.7}
+ body .case-tile-foot{padding-top:10px;font-size:12px}
+ body.page-work .libband .rail-controls{gap:5px}
+ body.page-work .libband .rail-controls button{width:32px;height:32px}
+ body.page-work .collection-card{flex-basis:clamp(205px,72vw,270px);width:clamp(205px,72vw,270px)}
+ body.page-work .collection-track{gap:12px;padding-bottom:10px}
+ body.page-detail .story.chapter{padding-block:37px}
+ body.page-detail .story .visual{max-width:100%;min-width:0}
+ body.page-detail .contents button{min-height:44px}
+ body.page-detail .direction-nav a{min-height:44px}
+ body .shelf-track{grid-auto-columns:clamp(185px,70vw,248px)}
+ body .shelf-controls button{min-width:38px;min-height:38px}
+}
+@media(max-width:360px){body .portrait-page h1{font-size:39px}body .folio-row{grid-template-columns:74px minmax(0,1fr) 25px;gap:6px 9px}body .folio-row .folio-name{font-size:15px}body .folio-row .folio-mobile-summary{font-size:12px}body.page-home .home-greeting{font-size:30px}body.page-work .libband .rail-controls button{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){body .reveal-pending{opacity:1!important;translate:none!important}html .sail-intro{display:none!important}html.sail-intro-ready :is(.home-mast,.home-greeting,.home-slogan,.home-links a){opacity:1}html.sail-intro-ready .home-art{visibility:visible}}
+@media print{body .reveal-pending{opacity:1!important;translate:none!important}.sail-intro{display:none!important}}
